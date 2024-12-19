@@ -1,4 +1,4 @@
-package ntp4cj
+package ntplib
 
 import std.socket.*
 import std.time.*
