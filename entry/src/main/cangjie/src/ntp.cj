@@ -50,7 +50,7 @@ class Ntp {
 
     func build() {
         Column(4) {
-            Text("${NTP_server_address}:ntp.aliyun.com")
+            Text("${NTP_server_address}:182.92.12.11")
             .width(100.percent).padding(left: 10)
 
             Text("${remote_port_number}:123")
@@ -63,11 +63,11 @@ class Ntp {
             .onClick(
                 {
                     evt =>
-                    let config: NTPConfig = NTPConfig("ntp.aliyun.com", 123, 2000)
+                    let config: NTPConfig = NTPConfig("182.92.12.11", 123, 2000)
                     try {
                         var netClient: NtpClient = NtpClient()
                         let data = netClient.getNetworkTime(config);
-                        this.ntpResult = data.toString()
+                        this.ntpResult = data.getOrThrow().toString()
                     } catch (e: Exception) {
                         this.timeoutResult = e.message
                         AppLog.info("NTPConfig error:" + e.message);
