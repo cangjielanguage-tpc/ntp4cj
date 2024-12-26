@@ -1,11 +1,11 @@
 [
     {
-        "Name": " xxx",
+        "Name": "ohos_ntp",
         "License": " Apache License ",
         "License File": " LICENSE ",
         "Version Number": " v2.0 ",
         "Owner": "xxx"
-        "Upstream URL": "https://github.com/xxx",
-        "Description": " xxx."
+        "Upstream URL": "https://gitee.com/openharmony-tpc/openharmony_tpc_samples/tree/master/ohos_ntp",
+        "Description": " ohos_ntp是一个用于网络时间协议(NTP)服务器同步事件的TypeScript库。它允许应用程序通过与NTP服务器通信来获取准确的事件信息，以确保设备具有准确的系统时钟，或确保能获取到准确时间信息用来调试。."
     }
 ]
