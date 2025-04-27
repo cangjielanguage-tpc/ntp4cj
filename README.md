@@ -126,7 +126,7 @@ func main() {
 - 部分网络环境可能需要配置防火墙允许 UDP 123 端口
 
 ## 开源协议
-[Apache License 2.0](LICENSE)
+[MIT License](LICENSE)
 
 ## 参与贡献
 
