@@ -8,7 +8,7 @@ import std.time.*
 import std.sync.*
 
 main(): Int64 {
-    var server: String = '182.92.12.11'
+    var server: String = ''
     var port: UInt16 = 123
     var delayTime: Int64 = 2000
     let referenceDate = NtpClient().getNetworkTime(NTPConfig(server, port, delayTime))

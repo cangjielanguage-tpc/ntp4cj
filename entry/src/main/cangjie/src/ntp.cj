@@ -50,7 +50,7 @@ class Ntp {
 
     func build() {
         Column(4) {
-            Text("${NTP_server_address}:182.92.12.11")
+            Text("${NTP_server_address}:")
             .width(100.percent).padding(left: 10)
 
             Text("${remote_port_number}:123")
@@ -63,7 +63,7 @@ class Ntp {
             .onClick(
                 {
                     evt =>
-                    let config: NTPConfig = NTPConfig("182.92.12.11", 123, 2000)
+                    let config: NTPConfig = NTPConfig("", 123, 2000)
                     try {
                         var netClient: NtpClient = NtpClient()
                         let data = netClient.getNetworkTime(config);
