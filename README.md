@@ -3,8 +3,8 @@
 </div>
 
 <p align="center">
-<img alt="" src="https://img.shields.io/badge/release-v0.1.0-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v0.53.4-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/release-v1.0.0-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v1.1.3-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-0.0%25-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/state-孵化-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/domain-Network-brightgreen" style="display: inline-block;" />
@@ -121,9 +121,14 @@ func main() {
 ```
 
 ## 约束与限制
-- 需要 Cangjie 编译器版本 >= 0.53.4
+在下述版本验证通过：
+
+    DevEco Studio 6.1.1 Release(6.1.1.280)
+
 - 需要网络连接以访问 NTP 服务器
 - 部分网络环境可能需要配置防火墙允许 UDP 123 端口
+
+- SdkVersion需使用20及以上版本
 
 ## 开源协议
 [MIT License](LICENSE)
