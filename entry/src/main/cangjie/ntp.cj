@@ -1,7 +1,3 @@
-/*
- * @Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved.
- */
-
 package ohos_app_cangjie_entry
 
 import ohos.base.*
@@ -9,7 +5,6 @@ import ohos.component.*
 import ohos.state_manage.*
 import ohos.state_macro_manage.*
 import ohos.resource_manager.*
-import cj_res_entry.app
 import ntplib.*
 
 @Entry
@@ -63,6 +58,7 @@ class Ntp {
             .onClick(
                 {
                     evt =>
+                    // 注意：第一个参数必须设置为有效的 NTP 服务器地址（域名或 IP），留空会导致请求失败
                     let config: NTPConfig = NTPConfig("", 123, 2000)
                     try {
                         var netClient: NtpClient = NtpClient()

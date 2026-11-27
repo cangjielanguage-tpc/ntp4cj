@@ -1,16 +1,15 @@
-/*
- * Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved.
- */
 package ohos_app_cangjie_entry
 
-internal import ohos.base.AppLog
-internal import ohos.ability.AbilityStage
-internal import ohos.ability.AbilityContext
-internal import ohos.ability.LaunchReason
-internal import cj_res_entry.app
+import kit.PerformanceAnalysisKit.Hilog
+import ohos.ability.Want
+import ohos.ability.UIAbility
+import ohos.ability.AbilityContext
+import ohos.ability.LaunchParam
+import ohos.ability.LaunchReason
+import ohos.window.WindowStage
 import ohos.ability.getStageContext
 
-class MainAbility <: Ability {
+class MainAbility <: UIAbility {
 
     static var abilityContext: Option<AbilityContext> = None
 
@@ -20,15 +19,15 @@ class MainAbility <: Ability {
     }
 
     public override func onCreate(want: Want, launchParam: LaunchParam): Unit {
-        AppLog.info("MainAbility OnCreated.${want.abilityName}")
+        Hilog.info(1, "Cangjie", "MainAbility OnCreated.${want.abilityName}")
         match (launchParam.launchReason) {
-            case LaunchReason.START_ABILITY => AppLog.info("START_ABILITY")
+            case LaunchReason.START_ABILITY => Hilog.info(1, "Cangjie", "START_ABILITY")
             case _ => ()
         }
     }
 
     public override func onWindowStageCreate(windowStage: WindowStage): Unit {
-        AppLog.info("MainAbility onWindowStageCreate.")
+        Hilog.info(1, "Cangjie", "MainAbility onWindowStageCreate.")
         abilityContext = this.context
         windowStage.loadContent("EntryView")
     }

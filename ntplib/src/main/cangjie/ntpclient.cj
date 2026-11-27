@@ -1,9 +1,6 @@
-/*
- * Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved.
- */
 package ntplib
 
-import std.socket.*
+import std.net.*
 import std.time.*
 import std.sync.*
 
@@ -27,19 +24,25 @@ public class NtpClient {
             udpSocket.receiveTimeout = Duration.millisecond * config.delayTime
             udpSocket.bind()
             // 准备NTP请求包
-            let ntpData = Array<Byte>(48, item: 0)
+            let ntpData = Array<Byte>(48, repeat: 0)
             ntpData[0] = 0x1b // NTP请求包的第一个字节
+
+            // 解析NTP服务器域名
+            let serverAddresses = IPAddress.resolve(config.server)
+            if (serverAddresses.size == 0) {
+                throw SocketException("Cannot resolve NTP server: ${config.server}")
+            }
 
             // 发送NTP请求
             udpSocket.sendTo(
-                SocketAddress(config.server, config.port),
+                IPSocketAddress(serverAddresses[0], config.port),
                 ntpData
             )
 
             // 接收响应
-            let responseBuffer = Array<Byte>(48, item: 0)
+            let responseBuffer = Array<Byte>(48, repeat: 0)
             let (serverAddr, count) = udpSocket.receiveFrom(responseBuffer)
-            let sender = serverAddr.hostAddress
+            let sender = (serverAddr as IPSocketAddress)?.address.toString() ?? ""
 
             if (count != 48) {
                 throw SocketException("Invalid NTP response length")
